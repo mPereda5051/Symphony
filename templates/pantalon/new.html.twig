@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Pantalon{% endblock %}
+
+{% block body %}
+    <h1>Create new Pantalon</h1>
+
+    {{ include('pantalon/_form.html.twig') }}
+
+    <a href="{{ path('app_pantalon_index') }}">back to list</a>
+{% endblock %}

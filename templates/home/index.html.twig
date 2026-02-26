@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Menú Principal{% endblock %}
+
+{% block body %}
+    <h1>Menú Principal</h1>
+
+    <ul>
+        <li><a href="{{ path('app_marca_index') }}">Marcas</a></li>
+        <li><a href="{{ path('app_camiseta_index') }}">Camisetas</a></li>
+        <li><a href="{{ path('app_pantalon_index') }}">Pantalones</a></li>
+        <li><a href="{{ path('app_calzado_index') }}">Calzado</a></li>
+        <li><a href="{{ path('app_persona_index') }}">Personas</a></li>
+    </ul>
+{% endblock %}

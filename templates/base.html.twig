@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Clothe Shop{% endblock %}</title>
+    {% block stylesheets %}
+        <style>
+            nav { background: #333; padding: 10px; margin-bottom: 20px; }
+            nav ul { list-style: none; display: flex; gap: 20px; margin: 0; padding: 0; }
+            nav a { color: white; text-decoration: none; font-weight: bold; }
+            nav a:hover { color: #aaa; }
+        </style>
+    {% endblock %}
+
+</head>
+<body>
+<nav>
+    <ul>
+        <li><a href="{{ path('app_home') }}">Home</a></li>
+        <li><a href="{{ path('app_marca_index') }}">Brands</a></li>
+        <li><a href="{{ path('app_camiseta_index') }}">T-shirt</a></li>
+        <li><a href="{{ path('app_pantalon_index') }}">Pants</a></li>
+        <li><a href="{{ path('app_calzado_index') }}">Footware</a></li>
+        <li><a href="{{ path('app_persona_index') }}">Persons</a></li>
+    </ul>
+</nav>
+
+<main style="padding: 0 20px;">
+    {% block body %}{% endblock %}
+</main>
+</body>
+</html>

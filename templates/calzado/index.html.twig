@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Calzado index{% endblock %}
+
+{% block body %}
+    <h1>Footware</h1>
+
+    <div>
+        <label><strong>Eliminar calzado por talla:</strong></label>
+        <input type="number" id="inputTalla" placeholder="Ej: 42">
+        <button onclick="borrarPorTalla()">
+            Eliminar todos los de esta talla
+        </button>
+    </div>
+
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Id</th>
+            <th>Talla</th>
+            <th>Precio</th>
+            <th>Color</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for calzado in calzados %}
+            <tr>
+                <td>{{ calzado.id }}</td>
+                <td>{{ calzado.talla }}</td>
+                <td>{{ calzado.precio }}</td>
+                <td>{{ calzado.color }}</td>
+                <td>
+                    <a href="{{ path('app_calzado_edit', {'id': calzado.id}) }}">Modificar</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5">No hay calzado registrado</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <br>
+    <a href="{{ path('app_calzado_new') }}" style="font-weight: bold;">Insert new footware</a>
+
+    <script>
+        function borrarPorTalla() {
+            let talla = document.getElementById('inputTalla').value;
+            if (talla && confirm('¿Seguro que quieres borrar TODOS los registros de la talla ' + talla + '?')) {
+                window.location.href = "{{ path('app_calzado_index') }}/delete/talla/" + talla;
+            } else if (!talla) {
+                alert('Por favor, introduce una talla');
+            }
+        }
+    </script>
+{% endblock %}

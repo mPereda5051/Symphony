@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Camiseta{% endblock %}
+
+{% block body %}
+    <h1>Edit Camiseta</h1>
+
+    {{ include('camiseta/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_camiseta_index') }}">back to list</a>
+
+    {{ include('camiseta/_delete_form.html.twig') }}
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Pantalon index{% endblock %}
+
+{% block body %}
+    <h1>Pants</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Talla</th>
+                <th>Precio</th>
+                <th>Color</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for pantalon in pantalons %}
+            <tr>
+                <td>{{ pantalon.id }}</td>
+                <td>{{ pantalon.talla }}</td>
+                <td>{{ pantalon.precio }}</td>
+                <td>{{ pantalon.color }}</td>
+                <td>
+                    <a href="{{ path('app_pantalon_show', {'id': pantalon.id}) }}">show</a>
+                    <a href="{{ path('app_pantalon_edit', {'id': pantalon.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_pantalon_new') }}">Create new</a>
+{% endblock %}

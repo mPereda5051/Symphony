@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Camiseta index{% endblock %}
+
+
+{% block body %}
+    <h1>T-shirts</h1>
+
+    <form method="get" action="{{ path('app_camiseta_index') }}" style="margin-bottom: 20px;">
+        <label for="talla">Buscar por talla:</label>
+        <input type="number" name="talla" id="talla" placeholder="Ej: 38">
+        <button type="submit">Filtrar</button>
+        <a href="{{ path('app_camiseta_index') }}">Ver todas</a>
+    </form>
+
+    <table class="table">
+
+        {% for camisetum in camisetas %}
+            <tr>
+                <td>{{ camisetum.id }}</td>
+                <td>{{ camisetum.talla }}</td>
+                <td>{{ camisetum.precio }}</td>
+                <td>{{ camisetum.color }}</td>
+                <td>
+                    <a href="{{ path('app_camiseta_show', {'id': camisetum.id}) }}">show</a>
+                    <a href="{{ path('app_camiseta_edit', {'id': camisetum.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_camiseta_new') }}">Create new</a>
+{% endblock %}
